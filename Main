@@ -1,0 +1,100 @@
+package com.campus;
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        RegistrationService service = new RegistrationService();
+
+        while (true) {
+
+            System.out.println("\n===== CAMPUS EVENT REGISTRATION SYSTEM =====");
+            System.out.println("1. Register Student");
+            System.out.println("2. View Available Events");
+            System.out.println("3. View Registered Students");
+            System.out.println("4. Calculate Total Fees");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter your choice: ");
+
+            if (!scanner.hasNextInt()) {
+                System.out.println("Please enter a valid number!");
+                scanner.nextLine();
+                continue;
+            }
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("Enter Student ID: ");
+                    if (!scanner.hasNextInt()) {
+                        System.out.println("Invalid Student ID!");
+                        scanner.nextLine();
+                        break;
+                    }
+                    int studentId = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.print("Enter Student Name: ");
+                    String studentName = scanner.nextLine();
+
+                    System.out.print("Enter Department: ");
+                    String department = scanner.nextLine();
+
+                    Student student = new Student(
+                        studentId,
+                        studentName,
+                        department
+                    );
+
+                    service.displayEvents();
+
+                    System.out.print("Select Event ID: ");
+                    if (!scanner.hasNextInt()) {
+                        System.out.println("Invalid Event ID!");
+                        scanner.nextLine();
+                        break;
+                    }
+                    int eventId = scanner.nextInt();
+                    scanner.nextLine();
+
+                    service.registerStudent(student, eventId);
+
+                    break;
+
+                case 2:
+
+                    service.displayEvents();
+                    break;
+
+                case 3:
+
+                    service.viewRegistrations();
+                    break;
+
+                case 4:
+
+                    service.calculateTotalFees();
+                    break;
+
+                case 5:
+
+                    System.out.println("Thank you for using the system!");
+                    scanner.close();
+                    return;
+
+                default:
+
+                    System.out.println("Invalid choice! Try again.");
+            }
+        }
+    }
+}
