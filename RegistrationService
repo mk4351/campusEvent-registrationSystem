@@ -1,0 +1,85 @@
+package com.campus;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class RegistrationService {
+
+    private List<Event> events = new ArrayList<>();
+    private List<Registration> registrations = new ArrayList<>();
+
+    public RegistrationService() {
+
+        events.add(new Event(1, "Coding Competition", 200));
+        events.add(new Event(2, "Paper Presentation", 150));
+        events.add(new Event(3, "Quiz Competition", 100));
+        events.add(new Event(4, "Cultural Event", 250));
+    }
+
+    public void displayEvents() {
+
+        System.out.println("\n===== AVAILABLE EVENTS =====");
+
+        for (Event event : events) {
+            System.out.println(
+                event.getEventId() + ". " +
+                event.getEventName() +
+                " - Rs. " + event.getRegistrationFee()
+            );
+        }
+    }
+
+    public Event findEventById(int eventId) {
+
+        for (Event event : events) {
+
+            if (event.getEventId() == eventId) {
+                return event;
+            }
+        }
+
+        return null;
+    }
+
+    public void registerStudent(Student student, int eventId) {
+
+        Event event = findEventById(eventId);
+
+        if (event == null) {
+            System.out.println("Invalid Event ID!");
+            return;
+        }
+
+        Registration registration = new Registration(student, event);
+
+        registrations.add(registration);
+
+        System.out.println("\nRegistration Successful!");
+        registration.displayRegistration();
+    }
+
+    public void viewRegistrations() {
+
+        if (registrations.isEmpty()) {
+            System.out.println("No registrations found!");
+            return;
+        }
+
+        System.out.println("\n===== REGISTERED STUDENTS =====");
+
+        for (Registration registration : registrations) {
+            registration.displayRegistration();
+        }
+    }
+
+    public void calculateTotalFees() {
+
+        double total = 0;
+
+        for (Registration registration : registrations) {
+            total += registration.getEvent().getRegistrationFee();
+        }
+
+        System.out.println("Total Registration Fees: Rs. " + total);
+    }
+}
