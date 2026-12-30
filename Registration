@@ -1,0 +1,31 @@
+package com.campus;
+
+public class Registration {
+
+    private Student student;
+    private Event event;
+
+    public Registration(Student student, Event event) {
+        this.student = student;
+        this.event = event;
+    }
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public Event getEvent() {
+        return event;
+    }
+
+    public void displayRegistration() {
+
+        System.out.println("-----------------------------");
+        System.out.println("Student ID: " + student.getStudentId());
+        System.out.println("Student Name: " + student.getStudentName());
+        System.out.println("Department: " + student.getDepartment());
+        System.out.println("Event: " + event.getEventName());
+        System.out.println("Registration Fee: Rs. " + event.getRegistrationFee());
+        System.out.println("-----------------------------");
+    }
+}
